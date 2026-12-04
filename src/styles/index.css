@@ -1,24 +1,47 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root { font-family: Inter,'Segoe UI',Arial,sans-serif; color: #18314a; background: #f5f8fa; font-synthesis: none; text-rendering: optimizeLegibility; }
+:root {
+  --primary-dark: 160 92% 16%;
+  --primary: 153 87% 24%;
+  --primary-light: 142 75% 34%;
+  --primary-foreground: 0 0% 100%;
+  --emerald: 142 76% 36%;
+  --accent-lime: 73 80% 50%;
+  --accent: var(--accent-lime);
+  --accent-foreground: 168 42% 12%;
+  --background: 150 20% 98%;
+  --foreground: 168 42% 12%;
+  --surface: 0 0% 100%;
+  --border: 145 24% 89%;
+  --ring: 142 75% 34%;
+  --secondary: 145 38% 95%;
+  --secondary-foreground: 168 42% 12%;
+  --muted: 145 20% 96%;
+  --muted-foreground: 160 12% 40%;
+  font-family: Inter,'Segoe UI',Arial,sans-serif;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
 * { box-sizing: border-box; }
 body { margin:0; min-width:320px; }
 button,input,textarea,select { font:inherit; }
 a { text-decoration:none; }
 button { cursor:pointer; }
-:focus-visible { outline:3px solid #58b891; outline-offset:2px; }
-::selection { background:#b1e5ca; }
+:focus-visible { outline:3px solid hsl(var(--ring)); outline-offset:2px; }
+::selection { background:hsl(var(--accent-lime) / .45); }
 .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 .safe-top { padding-top: env(safe-area-inset-top); }
-.corporate-surface { background: radial-gradient(circle at 82% 16%, rgba(69,184,136,.15),transparent 35%), linear-gradient(119deg,#0b2545,#113a5d 69%,#12545a); }
+.corporate-surface { background: radial-gradient(circle at 84% 20%, hsl(var(--primary-light) / .3),transparent 36%), linear-gradient(115deg,hsl(var(--primary-dark)) 0%,hsl(161 86% 19%) 48%,hsl(151 87% 26%) 75%,hsl(var(--primary-light)) 100%); }
 .pattern-dot { background-image: radial-gradient(rgba(255,255,255,.18) 1.15px,transparent 1.15px); background-size: 24px 24px; }
 .main-container { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
-.section-title { @apply text-2xl font-bold tracking-tight text-navy-900 md:text-3xl; }
+.section-title { @apply text-2xl font-bold tracking-tight text-foreground md:text-3xl; }
 .field-label { @apply mb-1.5 block text-sm font-semibold text-slate-700; }
 .field-help { @apply mt-1.5 text-xs text-slate-500; }
 .field-error { @apply mt-1.5 text-xs font-medium text-red-600; }
-.eyebrow { @apply text-xs font-bold uppercase tracking-[.16em] text-corporate-600; }
+.eyebrow { @apply text-xs font-bold uppercase tracking-[.16em] text-primary; }
 .overflow-table { overflow-x:auto; }
 .admin-table { @apply w-full border-collapse text-left text-sm; min-width:620px; }
 .admin-table th { @apply bg-slate-50 px-5 py-4 text-xs font-bold uppercase tracking-wide text-slate-500; }

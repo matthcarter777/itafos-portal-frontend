@@ -9,6 +9,8 @@ describe('Política PWA',()=>{
     expect(source).toContain("runtimeCaching: []");
     expect(source).toContain("skipWaiting: false");
     expect(source).toContain("display: 'standalone'");
+    expect(source).toContain("background_color: '#F8FAF9'");
+    expect(source).toContain("theme_color: '#034F3B'");
     expect(existsSync(path.join(root,'public/icons/icon-192.png'))).toBe(true);
     expect(existsSync(path.join(root,'public/icons/icon-512.png'))).toBe(true);
     expect(existsSync(path.join(root,'public/icons/icon-maskable.png'))).toBe(true);
