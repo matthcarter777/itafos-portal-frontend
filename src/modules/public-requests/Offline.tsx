@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+import { CloudOff, RotateCcw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+export function Offline() {return <div className="main-container flex min-h-[65vh] flex-col items-center justify-center text-center"><span className="rounded-2xl bg-slate-100 p-6 text-corporate-700"><CloudOff size={38}/></span><h1 className="mt-5 text-2xl font-bold text-navy-900">Conexão indisponível</h1><p className="mt-3 max-w-md text-sm text-slate-500">O aplicativo pode abrir alguns recursos offline, mas solicitações e consultas precisam de conexão. Verifique a rede e tente novamente.</p><div className="mt-7 flex gap-3"><Button onClick={()=>window.location.reload()}><RotateCcw size={16}/> Tentar novamente</Button><Button asChild variant="outline"><Link to="/">Ir para início</Link></Button></div></div>;}
